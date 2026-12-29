@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const skillGroups = [
+  {
+    label: 'Languages',
+    items: ['Java', 'C++', 'Go', 'SQL', 'Python', 'PHP', 'Haskell'],
+  },
+  {
+    label: 'Frameworks & Data',
+    items: ['Spring Boot', 'Spring Security', 'MongoDB', 'PostgreSQL', 'MySQL', 'Flask', 'React', 'Astro'],
+  },
+  {
+    label: 'Tools & Platforms',
+    items: ['Git', 'Docker', 'AWS', 'Maven', 'Linux / Bash', 'IntelliJ IDEA', 'VS Code', 'DBeaver', 'Postman'],
+  },
+];
+---
+
+<BaseLayout
+  title="About me"
+  description="Background, experience, education, and technical skills of Petko Bonev."
+>
+  <section class="about-section about-hero" aria-labelledby="about-heading">
+    <p class="eyebrow">Sofia, Bulgaria</p>
+    <h1 id="about-heading" class="about-title">About me</h1>
+    <p class="about-lead">
+      I'm <strong>{SITE.displayName}</strong>, a back-end focused software engineer
+      with a strong foundation in object-oriented programming, data structures,
+      algorithms, and database management.
+    </p>
+    <div class="about-actions">
+      <a
+        href={SITE.links.cv}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Preview CV <span aria-hidden="true">&nearr;</span>
+      </a>
+      <a
+        href={SITE.links.cv}
+        class="btn btn-secondary"
+        download="Petko-Bonev-CV.pdf"
+      >
+        Download PDF
+      </a>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="experience-heading">
+    <h2 id="experience-heading" class="section-heading">Work Experience</h2>
+
+    <article class="timeline-item">
+      <header class="timeline-header">
+        <div>
+          <h3 class="timeline-role">Junior Software Developer</h3>
+          <p class="timeline-org">Devalex Consulting Ltd.</p>
+        </div>
+        <span class="timeline-period">2025 – Present</span>
+      </header>
+      <ul class="timeline-points">
+        <li>Developed and deployed Java-based and Go-based software solutions and managed ongoing application maintenance.</li>
+        <li>Maintained high code quality standards through cross-functional collaboration, code reviews, and Agile methodologies.</li>
+        <li>Built an intelligent chatbot with Python utilizing modern Transformer architectures and LLMs.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="about-section" aria-labelledby="education-heading">
+    <h2 id="education-heading" class="section-heading">Education</h2>
+
+    <div class="education-list">
+      <article class="edu-item">
+        <h3 class="edu-degree">Computer Science (BSc)</h3>
+        <p class="edu-school">Sofia University</p>
+      </article>
+      <article class="edu-item">
+        <h3 class="edu-degree">Maths and Programming</h3>
+        <p class="edu-school">Geo Milev Math &amp; Science HS</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="section-heading">Skills &amp; Tools</h2>
+
+    <div class="skills-grid">
+      {
+        skillGroups.map((group) => (
+          <div class="skill-group">
+            <h3 class="skill-group-label">{group.label}</h3>
+            <ul class="skill-pills">
+              {group.items.map((item) => <li class="skill-pill">{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="about-section spoken-section" aria-labelledby="languages-heading">
+    <h2 id="languages-heading" class="section-heading">Spoken Languages</h2>
+    <div class="spoken-grid">
+      <div class="spoken-card">
+        <span class="spoken-name">Bulgarian</span>
+        <span class="spoken-level">Native</span>
+      </div>
+      <div class="spoken-card">
+        <span class="spoken-name">English</span>
+        <span class="spoken-level">Proficient, C1</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .about-hero {
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .spoken-section {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+
+  .about-title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+  }
+
+  .about-lead {
+    max-width: 62ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .about-lead strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .btn-primary {
+    color: var(--color-text);
+    background-color: var(--color-accent-subtle);
+    border: 1px solid rgba(99, 179, 237, 0.4);
+  }
+
+  .btn-primary:hover {
+    color: var(--color-text);
+    background-color: rgba(99, 179, 237, 0.24);
+    border-color: var(--color-accent);
+  }
+
+  .btn-secondary {
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .btn-secondary:hover {
+    color: var(--color-text);
+    background-color: rgba(136, 152, 170, 0.12);
+    border-color: var(--color-border);
+  }
+
+  .section-heading {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-5);
+  }
+
+  .timeline-item {
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .timeline-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .timeline-role {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .timeline-org {
+    color: var(--color-slate);
+    font-size: var(--text-sm);
+    margin-top: 0.15rem;
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-highlight);
+    background-color: rgba(79, 209, 197, 0.12);
+    border: 1px solid rgba(79, 209, 197, 0.3);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .timeline-points {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .education-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .edu-item {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .edu-degree {
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .edu-school {
+    color: var(--color-slate);
+    font-size: var(--text-sm);
+    margin-top: var(--space-1);
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .skill-group-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-slate);
+    margin-bottom: var(--space-3);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .skill-pill {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-hover);
+    background-color: var(--color-accent-subtle);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .spoken-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .spoken-card {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .spoken-name {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .spoken-level {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-slate);
+  }
+</style>
