@@ -4,54 +4,56 @@
  *
  * Intentionally isolated from the main Portfolio page:
  * - Uses only `BaseLayout.astro` for the shared site navigation & footer.
- * - Keeps its own data, layout, and scoped CSS here and in `src/components/hobbies/`.
+ * - Keeps its own data, assets (`src/assets/hobbies/`), and scoped CSS here
+ *   and in `src/components/hobbies/`.
  * - You can rewrite or redesign this page freely without affecting `/`.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HobbyCard, { type HobbyItem } from '../components/hobbies/HobbyCard.astro';
 
+import BookOpenIcon from '../assets/hobbies/book-open.svg';
+import EighthNotesIcon from '../assets/hobbies/eighth-notes.svg';
+import SportShoeIcon from '../assets/hobbies/sport-shoe.svg';
+import PersonCyclingIcon from '../assets/hobbies/person-cycling.svg';
+import MountainSnowIcon from '../assets/hobbies/mountain-snow.svg';
+import GamepadIcon from '../assets/hobbies/gamepad-2.svg';
+
 const hobbies: HobbyItem[] = [
   {
-    category: 'Reading',
     title: 'Books',
+    icon: BookOpenIcon,
     description:
-      'Exploring fiction, non-fiction, and thought-provoking novels that linger long after the last page.',
-    currentlyExploring: 'Building a personal reading shelf to share favorites here.',
+      'My favourite genres are horror, sci-fi, and dystopian fiction.',
   },
   {
-    category: 'Listening',
     title: 'Music',
+    icon: EighthNotesIcon,
     description:
-      'Always discovering new albums, soundtracks, and genres — whether focusing on a tough problem or winding down.',
-    currentlyExploring: 'Curating favorite tracks and deep-focus playlists.',
+      'A mix of industrial, electronic, classical, rap, pop, and chalga.',
   },
   {
-    category: 'Endurance',
     title: 'Running',
+    icon: SportShoeIcon,
     description:
-      'Getting outside to clear my head, stay consistent, and push distance and pace over time.',
-    currentlyExploring: 'Steady weekly mileage and pacing goals.',
+      'A light interest in running — getting out for fresh air and an easy pace.',
   },
   {
-    category: 'Cycling',
     title: 'Biking',
+    icon: PersonCyclingIcon,
     description:
-      'Covering longer routes on two wheels and exploring new roads, parks, and trails around the area.',
-    currentlyExploring: 'Longer weekend rides and scenic routes.',
+      'A love for biking, just enjoying the ride with nothing competitive about it.',
   },
   {
-    category: 'Outdoors',
     title: 'Hiking',
+    icon: MountainSnowIcon,
     description:
-      'Stepping away from screens for mountain trails, steep climbs, and quiet views above the treeline.',
-    currentlyExploring: 'Mapping out new mountain routes for upcoming seasons.',
+      'Love spending time in the mountains, again keeping it relaxed and nothing hardcore.',
   },
   {
-    category: 'Gaming',
     title: 'Video Games',
+    icon: GamepadIcon,
     description:
-      'Enjoying immersive worlds, tight mechanics, and memorable stories — from strategy and RPGs to indie gems.',
-    currentlyExploring: 'Working through a backlog of standout single-player titles.',
+      'Occasional gamer playing a variety of competitive FPS titles and relaxing single-player games.',
   },
 ];
 ---
@@ -64,9 +66,7 @@ const hobbies: HobbyItem[] = [
     <p class="hobbies-eyebrow">Beyond the IDE</p>
     <h1 id="hobbies-heading" class="hobbies-title">Interests &amp; Hobbies</h1>
     <p class="hobbies-lead">
-      A snapshot of what keeps me energized outside of software work. This page
-      is decoupled from the main portfolio so it can grow with reading lists,
-      favorite trails, and recommendations over time.
+      A snapshot of what I enjoy outside of software work.
     </p>
   </section>
 

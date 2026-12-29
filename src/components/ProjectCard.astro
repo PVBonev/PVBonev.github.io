@@ -103,7 +103,7 @@ const badgeText =
   }
 
   .project-card.featured {
-    border-color: rgba(99, 179, 237, 0.35);
+    border-color: var(--color-indigo-border);
   }
 
   .card-header {
@@ -128,9 +128,9 @@ const badgeText =
   .featured-badge {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-highlight);
-    background-color: rgba(79, 209, 197, 0.12);
-    border: 1px solid rgba(79, 209, 197, 0.3);
+    color: var(--color-indigo-text);
+    background-color: var(--color-indigo-bg);
+    border: 1px solid var(--color-indigo-border);
     padding: 0.15rem 0.55rem;
     border-radius: var(--radius-pill);
   }
@@ -166,8 +166,9 @@ const badgeText =
   .tech-pill {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
+    color: var(--color-pine-text);
+    background-color: var(--color-pine-bg);
+    border: 1px solid rgba(53, 105, 90, 0.7);
     padding: 0.2rem 0.6rem;
     border-radius: var(--radius-pill);
   }

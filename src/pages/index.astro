@@ -24,7 +24,7 @@ const personalProjects = allProjects
   .sort(sortProjects);
 ---
 
-<BaseLayout title="Portfolio">
+<BaseLayout title="Home">
   <section class="hero" aria-labelledby="hero-heading">
     <p class="hero-eyebrow">{SITE.role}</p>
     <h1 id="hero-heading" class="hero-title">Hi, I'm {SITE.displayName}.</h1>
@@ -132,14 +132,14 @@ const personalProjects = allProjects
 
   .btn-primary {
     color: var(--color-text);
-    background-color: var(--color-accent-subtle);
-    border: 1px solid rgba(99, 179, 237, 0.4);
+    background-color: var(--color-indigo-bg);
+    border: 1px solid var(--color-indigo-border);
   }
 
   .btn-primary:hover {
     color: var(--color-text);
-    background-color: rgba(99, 179, 237, 0.24);
-    border-color: var(--color-accent);
+    background-color: var(--color-indigo-bg-hover);
+    border-color: var(--color-indigo-text);
   }
 
   .btn-secondary {
