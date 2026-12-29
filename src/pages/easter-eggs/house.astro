@@ -1,98 +1,1179 @@
 ---
 /**
- * Unlisted Easter Egg page (`/easter-eggs/house`).
+ * Standalone, unlisted Easter Egg page (`/easter-eggs/house`).
  *
- * Intentionally omitted from the main navigation bar and footer.
- * Reachable via the subtle blue "house" word on the site.
- * Expand or completely redesign this page whenever you're ready.
+ * Strictly self-contained: does NOT import BaseLayout or global.css.
+ * Omitted from all site navigation and marked `noindex, nofollow`.
  */
-import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
-  title="house"
-  description="An unlisted room inside the site."
->
-  <section class="house-room" aria-labelledby="house-heading">
-    <p class="room-code">/easter-eggs/house</p>
-    <h1 id="house-heading" class="room-title">
-      You found the <span class="blue-word">house</span>.
-    </h1>
-    <p class="room-copy">
-      This unlisted room is currently a quiet placeholder — wider on the inside
-      than it looks from the outside. When you are ready, replace the contents of
-      <code>src/pages/easter-eggs/house.astro</code> with whatever strange or
-      fun experiment you want to build here.
-    </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Survey Fragment 04 — Unlisted Interior." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>house</title>
+  </head>
+  <body>
+    <!-- Ambient layers: grain, breathing vignette, desktop flashlight mask -->
+    <div class="ambient-grain" aria-hidden="true"></div>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+    <div class="ambient-lamp" aria-hidden="true"></div>
 
-    <div class="room-blueprint" aria-hidden="true">
-      <pre><code>{`     /\\
+    <!-- Fixed minimal survey telemetry in upper-left margin -->
+    <aside class="survey-hud" aria-label="Survey measurement status">
+      <span class="hud-line">FILE // UNLISTED_004</span>
+      <span class="hud-line hud-delta">
+        DELTA: <span data-delta-readout>+0.25 in</span>
+      </span>
+    </aside>
+
+    <div class="void-page">
+      <!-- =================================================================
+           1. ASYMMETRIC ENTRY THRESHOLD
+           ================================================================= -->
+      <header class="threshold">
+        <p class="survey-meta">
+          SURVEY LOG 04 &nbsp;/&nbsp; NORTH INTERIOR WALL &nbsp;/&nbsp;
+          <span class="corrupted">[DATE OMITTED]</span>
+        </p>
+
+        <h1 class="threshold-title">
+          The <span class="house">house</span> does not reconcile.
+        </h1>
+
+        <div class="broken-rule" aria-hidden="true"></div>
+
+        <p class="fragment-lead">
+          The exterior north wall was measured three times from corner to
+          corner. The interior wall was measured four.<button
+            type="button"
+            class="fn-ref"
+            data-fn-toggle="fn-1"
+            aria-expanded="false"
+            aria-controls="fn-1">[1]</button
+          >
+          On every pass, the <span class="house">house</span> retained an
+          unaccounted quarter of an inch—<del class="struck"
+            >clearly a tape drift or plaster variance</del
+          >
+          <span class="gap">[missing]</span> that refused to close even when the
+          survey began from the opposite room.<button
+            type="button"
+            class="fn-ref"
+            data-fn-jump="note-displaced"
+            aria-label="Jump to displaced footnote 2">[2]</button
+          >
+        </p>
+
+        <!-- Expandable Footnote [1] -->
+        <div id="fn-1" class="footnote-panel" hidden>
+          <p class="fn-mono">
+            [1] STEEL TAPE #09 (CALIBRATED 14.00 FT). RE-CHECKED WITH LASER
+            DISTOMETER AT 02:14. READING RETURNED
+            <span data-fn-reading>14.25 FT</span>. SEE APPENDIX<button
+              type="button"
+              class="fn-ref"
+              data-fn-toggle="fn-4"
+              aria-expanded="false"
+              aria-controls="fn-4">[4]</button
+            >.
+          </p>
+        </div>
+
+        <!-- Dead-end / Corrupted Footnote [4] -->
+        <div id="fn-4" class="footnote-panel footnote-panel--corrupted" hidden>
+          <p class="fn-mono corrupted">
+            [4] [ENTRY REMOVED — 0.25 IN OVERLAP DETECTED IN FLOORPLAN]
+          </p>
+          <p class="hidden-ink" tabindex="0" data-hidden-ink>
+            Something was left standing at the far end of the survey. We did not
+            record its height.
+          </p>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           2. THE OVERWIDE BLUEPRINT CHAMBER ("LARGER ON THE INSIDE")
+           ================================================================= -->
+      <section class="chamber-band" aria-label="Architectural blueprint anomaly">
+        <div class="chamber-frame" data-chamber>
+          <div class="chamber-header">
+            <span>FIG. 04-A // SECTION</span>
+            <span>EXT: 14.00 ft</span>
+          </div>
+
+          <!-- Inner blueprint deliberately bleeds past the outer right border -->
+          <div class="chamber-interior" data-chamber-interior>
+            <pre class="blueprint" aria-label="Blueprint diagram of the house"><code>{`     /\\
     /  \\
    /____\\
-   | [] |   0.25 inches larger
-   |____|   on the inside.`}</code></pre>
+   | [] |  0.25 in larger
+   |____|  on the inside ────┐
+                             │ INT: `}</code><span class="blueprint-live" data-interior-readout>14.25 ft</span></pre>
+            <p class="chamber-caption">
+              Outer boundary locked at <code>440px</code>. Interior span
+              recorded at <code data-px-readout>440.25px</code> and drifting.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sideways marginal note (vertical on desktop, indented slip on mobile) -->
+        <aside class="marginal-vertical" aria-label="Marginal annotation">
+          <p>
+            <span class="marginal-code">NOTE 14b —</span> Do not re-measure the
+            hallway inside the <span class="house">house</span> after dusk. The
+            steel tape does not return the same length it left with.
+          </p>
+        </aside>
+      </section>
+
+      <!-- =================================================================
+           3. FRAGMENTED NOTES & RECURSIVE FOOTNOTE CLUSTERS
+           ================================================================= -->
+      <section class="fragments-grid" aria-label="Fragmented notes">
+        <div class="fragment-col-left">
+          <p class="prose-fragment">
+            A narrow door appeared between the bookshelves on the third
+            inspection, flush with the ash plaster, painted the exact matte
+            charcoal of an unlit closet. No blueprint of the
+            <span class="house">house</span> lists a recessed space along that
+            axis.<button
+              type="button"
+              class="fn-ref"
+              data-fn-toggle="fn-3"
+              aria-expanded="false"
+              aria-controls="fn-3">[3]</button
+            >
+          </p>
+
+          <div id="fn-3" class="footnote-panel" hidden>
+            <p class="fn-mono">
+              [3] CROSS-REFERENCE: SEE NOTE<button
+                type="button"
+                class="fn-ref"
+                data-fn-toggle="fn-5"
+                aria-expanded="false"
+                aria-controls="fn-5">[5]</button
+              >
+              REGARDING THE UNLISTED CORRIDOR PARTITION.
+            </p>
+          </div>
+
+          <div id="fn-5" class="footnote-panel" hidden>
+            <p class="fn-mono">
+              [5] SEE NOTE<button
+                type="button"
+                class="fn-ref"
+                data-fn-cycle="fn-3">[3]</button
+              >. <span class="fn-muted" data-loop-note>(The room between them is no longer listed.)</span>
+            </p>
+          </div>
+
+          <p class="prose-fragment prose-offset">
+            The air beyond the frame carried no dust, no wood, no dampness—only
+            the dry, cold stillness of concrete that has never seen exterior
+            weather. <del class="struck">We called out twice.</del>
+            <span class="gap">[corrupted measurement]</span> The echo returned
+            four seconds later than the exterior width of the
+            <span class="house">house</span> should permit.
+          </p>
+
+          <p class="hidden-ink hidden-ink--block" tabindex="0" data-hidden-ink>
+            hover / tap carefully — some margins are still occupied.
+          </p>
+        </div>
+
+        <div class="fragment-col-right">
+          <div class="void-spacer" aria-hidden="true"></div>
+
+          <article id="note-displaced" class="displaced-note" tabindex="-1">
+            <p class="fn-mono note-label">[2] DISPLACED MARGINALIA</p>
+            <p class="displaced-body">
+              If the corridor narrows while you are reading this, do not adjust
+              your viewport. The <span class="house">house</span> simply prefers
+              less light along its outer walls.
+            </p>
+            <p class="fn-mono corrupted">STATUS: WALLS UNCONFIRMED</p>
+          </article>
+
+          <p class="hidden-ink hidden-ink--right" tabindex="0" data-hidden-ink>
+            27 steps north. 29 steps back.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. THE CORRIDOR DESCENT (SPARSE VERTICAL VOID)
+           ================================================================= -->
+      <section class="corridor" aria-label="The corridor descent" data-corridor>
+        <div class="corridor-rails" aria-hidden="true" data-corridor-rails></div>
+
+        <div class="depth-marker depth-left" data-depth="-12.00 ft">
+          <span class="depth-tick"></span>
+          <span>-12.00 ft</span>
+        </div>
+
+        <div class="depth-marker depth-right" data-depth="-24.00 ft">
+          <span>-24.00 ft</span>
+          <span class="depth-tick"></span>
+        </div>
+
+        <div class="depth-marker depth-left" data-depth="-48.25 ft">
+          <span class="depth-tick"></span>
+          <span>-48.25 ft &nbsp;<em class="corrupted">(+0.25)</em></span>
+        </div>
+
+        <p class="corridor-whisper">
+          There are no doors on the left wall.<br />
+          There were two when you began scrolling inside the
+          <span class="house">house</span>.
+        </p>
+
+        <div class="depth-marker depth-right" data-depth="-97.50 ft">
+          <span>-97.50 ft</span>
+          <span class="depth-tick"></span>
+        </div>
+
+        <div class="depth-marker depth-center" data-depth="0.00 ft">
+          <span>0.00 ft &nbsp;//&nbsp; <span class="corrupted">[DEPTH EXCEEDS EXTERIOR FOOTPRINT]</span></span>
+        </div>
+
+        <p class="hidden-ink corridor-ghost" tabindex="0" data-hidden-ink>
+          do not turn around in a hallway with no corners.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           5. UNDERSTATED EXIT THRESHOLD
+           ================================================================= -->
+      <footer class="exit-threshold">
+        <div class="exit-rule" aria-hidden="true"></div>
+        <p class="exit-coords">00°00'00.0"N &nbsp;//&nbsp; EXTERIOR THRESHOLD</p>
+        <p class="exit-note">
+          <a href="/" class="exit-link">[0] step back outside — /</a>
+        </p>
+      </footer>
     </div>
 
-    <a href="/" class="back-link">&larr; Return to Portfolio</a>
-  </section>
-</BaseLayout>
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<style>
-  .house-room {
-    max-width: 58ch;
-    margin-inline: auto;
-    padding-block: var(--space-8);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
+      // 1. Subtle desktop flashlight / ambient darkness mask
+      const lampEl = document.querySelector<HTMLDivElement>('.ambient-lamp');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  .room-code {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-slate);
-    letter-spacing: 0.04em;
-  }
+      if (lampEl && finePointer && !reducedMotion) {
+        let rafPending = false;
+        let nextX = window.innerWidth * 0.42;
+        let nextY = window.innerHeight * 0.3;
 
-  .room-title {
-    font-size: var(--text-2xl);
-    font-weight: 700;
-  }
+        const commitLamp = (): void => {
+          rafPending = false;
+          lampEl.style.setProperty('--mx', `${nextX}px`);
+          lampEl.style.setProperty('--my', `${nextY}px`);
+        };
 
-  .blue-word {
-    color: var(--color-house-blue);
-  }
+        commitLamp();
 
-  .room-copy {
-    color: var(--color-text-muted);
-    font-size: var(--text-base);
-  }
+        window.addEventListener(
+          'pointermove',
+          (event: PointerEvent) => {
+            nextX = event.clientX;
+            nextY = event.clientY;
+            if (!rafPending) {
+              rafPending = true;
+              window.requestAnimationFrame(commitLamp);
+            }
+          },
+          { passive: true },
+        );
+      }
 
-  .room-blueprint {
-    padding: var(--space-5) var(--space-6);
-    background-color: var(--color-surface);
-    border: 1px solid rgba(76, 154, 255, 0.35);
-    border-radius: var(--radius-md);
-    overflow-x: auto;
-  }
+      // 2. Interactive expandable, jumping, and circular footnotes
+      const toggleButtons = document.querySelectorAll<HTMLButtonElement>('[data-fn-toggle]');
+      for (const btn of toggleButtons) {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.fnToggle;
+          if (!targetId) return;
+          const panel = document.getElementById(targetId);
+          if (!panel) return;
 
-  .room-blueprint pre {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-house-blue);
-    line-height: 1.5;
-  }
+          const willOpen = panel.hidden;
+          panel.hidden = !willOpen;
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
 
-  .back-link {
-    align-self: flex-start;
-    margin-top: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-slate);
-  }
+      const jumpButtons = document.querySelectorAll<HTMLButtonElement>('[data-fn-jump]');
+      for (const btn of jumpButtons) {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.fnJump;
+          if (!targetId) return;
+          const target = document.getElementById(targetId);
+          if (!target) return;
 
-  .back-link:hover {
-    color: var(--color-accent);
-  }
-</style>
+          target.scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'center',
+          });
+          target.classList.remove('pulse-border');
+          void target.offsetWidth; // trigger reflow for repeat pulse
+          target.classList.add('pulse-border');
+          target.focus({ preventScroll: true });
+        });
+      }
+
+      let loopClicks = 0;
+      const cycleButtons = document.querySelectorAll<HTMLButtonElement>('[data-fn-cycle]');
+      for (const btn of cycleButtons) {
+        btn.addEventListener('click', () => {
+          loopClicks += 1;
+          const loopNote = document.querySelector<HTMLElement>('[data-loop-note]');
+          const targetId = btn.dataset.fnCycle;
+          const panel = targetId ? document.getElementById(targetId) : null;
+
+          if (panel) {
+            panel.classList.remove('pulse-border');
+            void panel.offsetWidth;
+            panel.classList.add('pulse-border');
+          }
+
+          if (loopNote) {
+            if (loopClicks === 1) {
+              loopNote.textContent = '(You have already checked note [3].)';
+            } else if (loopClicks === 2) {
+              loopNote.textContent = '(The corridor between [3] and [5] grew by 0.25 in.)';
+            } else {
+              loopNote.textContent = `(Loop count: ${loopClicks}. No exit recorded between these entries.)`;
+            }
+          }
+        });
+      }
+
+      // 3. Tap / click reveal for near-black hidden marginalia (mobile & keyboard friendly)
+      const hiddenInkItems = document.querySelectorAll<HTMLElement>('[data-hidden-ink]');
+      for (const item of hiddenInkItems) {
+        const reveal = (): void => {
+          item.classList.toggle('revealed');
+        };
+        item.addEventListener('click', reveal);
+        item.addEventListener('keydown', (event: KeyboardEvent) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            reveal();
+          }
+        });
+      }
+
+      // 4. "Larger on the inside" subtle measurement drift & corridor distortion
+      const chamberEl = document.querySelector<HTMLElement>('[data-chamber]');
+      const interiorEl = document.querySelector<HTMLElement>('[data-chamber-interior]');
+      const interiorReadout = document.querySelector<HTMLElement>('[data-interior-readout]');
+      const pxReadout = document.querySelector<HTMLElement>('[data-px-readout]');
+      const fnReading = document.querySelector<HTMLElement>('[data-fn-reading]');
+      const deltaReadout = document.querySelector<HTMLElement>('[data-delta-readout]');
+      const corridorEl = document.querySelector<HTMLElement>('[data-corridor]');
+      const railsEl = document.querySelector<HTMLElement>('[data-corridor-rails]');
+
+      let extraQuarters = 1; // starts at +0.25
+      let hasLeftChamber = false;
+
+      const applyDiscrepancy = (): void => {
+        const delta = extraQuarters * 0.25;
+        const feet = (14 + delta).toFixed(2);
+        const px = (440 + delta).toFixed(2);
+
+        if (interiorReadout) interiorReadout.textContent = `${feet} ft`;
+        if (pxReadout) pxReadout.textContent = `${px}px`;
+        if (fnReading) fnReading.textContent = `${feet} FT`;
+        if (deltaReadout) deltaReadout.textContent = `+${delta.toFixed(2)} in`;
+
+        if (interiorEl && !reducedMotion) {
+          const creepPx = Math.min(extraQuarters * 1.5, 18);
+          interiorEl.style.setProperty('--creep-x', `${creepPx}px`);
+        }
+      };
+
+      if (chamberEl && !reducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) {
+                hasLeftChamber = true;
+              } else if (hasLeftChamber && extraQuarters < 16) {
+                hasLeftChamber = false;
+                extraQuarters += 1;
+                applyDiscrepancy();
+              }
+            }
+          },
+          { threshold: 0.15 },
+        );
+        observer.observe(chamberEl);
+
+        chamberEl.addEventListener('pointerenter', () => {
+          if (extraQuarters < 16) {
+            extraQuarters += 1;
+            applyDiscrepancy();
+          }
+        });
+      }
+
+      // Subtle corridor rail compression + HUD delta drift while descending
+      if (corridorEl && railsEl && !reducedMotion) {
+        let scrollTick = false;
+
+        const updateCorridor = (): void => {
+          scrollTick = false;
+          const rect = corridorEl.getBoundingClientRect();
+          const viewportH = window.innerHeight;
+          const progress = Math.min(
+            1,
+            Math.max(0, (viewportH - rect.top) / (rect.height + viewportH * 0.4)),
+          );
+
+          // Gently narrow the guide rails as the visitor descends into the void
+          const insetPercent = progress * 14;
+          railsEl.style.setProperty('--rail-inset', `${insetPercent.toFixed(2)}%`);
+
+          if (deltaReadout && progress > 0.15) {
+            if (progress > 0.78 && progress < 0.88) {
+              deltaReadout.textContent = '[re-measuring...]';
+            } else {
+              const scrollDelta = extraQuarters * 0.25 + progress * 3.5;
+              deltaReadout.textContent = `+${scrollDelta.toFixed(2)} in`;
+            }
+          }
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!scrollTick) {
+              scrollTick = true;
+              window.requestAnimationFrame(updateCorridor);
+            }
+          },
+          { passive: true },
+        );
+      }
+    </script>
+
+    <style>
+      /* =====================================================================
+         Self-Contained Tokens — Zero dependency on portfolio stylesheets
+         ===================================================================== */
+      :root {
+        --void: #040405;
+        --soot: #09090c;
+        --ash-surface: #0e0e12;
+        --hairline: #1d1d22;
+        --hairline-faint: #131317;
+        --bone: #a8a59e;
+        --ash: #6f6d6a;
+        --ghost: #232226;
+        --ghost-revealed: #827f7a;
+
+        /* Strictly reserved for every instance of the word "house" */
+        --house-blue: #2f7ae5;
+
+        /* Sparingly used for struck-through fragments & corrupted records */
+        --rust: #6e3535;
+        --rust-text: #855050;
+
+        --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+          Georgia, "Times New Roman", serif;
+        --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular",
+          Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        background-color: var(--void);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background-color: var(--void);
+        color: var(--bone);
+        font-family: var(--font-serif);
+        font-size: 1.04rem;
+        line-height: 1.78;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      p,
+      h1,
+      pre {
+        margin: 0;
+      }
+
+      :focus-visible {
+        outline: 1px solid var(--ash);
+        outline-offset: 4px;
+      }
+
+      /* Strictly reserved typographic blue for the word "house" */
+      .house {
+        color: var(--house-blue);
+        font-weight: 400;
+      }
+
+      .struck {
+        color: var(--rust-text);
+        text-decoration: line-through;
+        text-decoration-color: var(--rust);
+        text-decoration-thickness: 1px;
+      }
+
+      .gap,
+      .corrupted {
+        font-family: var(--font-mono);
+        font-size: 0.78em;
+        letter-spacing: 0.04em;
+        color: var(--rust-text);
+      }
+
+      .gap {
+        padding-inline: 0.25rem;
+      }
+
+      /* =====================================================================
+         Ambient Film Grain, Breathing Vignette & Desktop Darkness Mask
+         ===================================================================== */
+      .ambient-grain {
+        position: fixed;
+        inset: -20%;
+        z-index: 40;
+        pointer-events: none;
+        opacity: 0.036;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grain-shift 9s steps(6) infinite;
+      }
+
+      .ambient-vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 50% 45%,
+          transparent 34%,
+          rgba(2, 2, 3, 0.86) 100%
+        );
+        animation: vignette-breathe 11s ease-in-out infinite;
+      }
+
+      .ambient-lamp {
+        display: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .ambient-lamp {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 36;
+          pointer-events: none;
+          --mx: 42vw;
+          --my: 30vh;
+          background: radial-gradient(
+            380px circle at var(--mx) var(--my),
+            rgba(4, 4, 5, 0) 0%,
+            rgba(4, 4, 5, 0.14) 55%,
+            rgba(4, 4, 5, 0.48) 100%
+          );
+        }
+      }
+
+      @keyframes grain-shift {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(-2%, 1.5%); }
+        50% { transform: translate(1.5%, -2%); }
+        75% { transform: translate(-1%, -1.5%); }
+        100% { transform: translate(0, 0); }
+      }
+
+      @keyframes vignette-breathe {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 0.9; }
+      }
+
+      @keyframes hairline-dim {
+        0%, 91%, 100% { border-color: var(--hairline); }
+        93% { border-color: #101014; }
+        95% { border-color: #25252c; }
+        97% { border-color: #0d0d11; }
+      }
+
+      /* =====================================================================
+         Minimal Survey HUD
+         ===================================================================== */
+      .survey-hud {
+        position: fixed;
+        top: 1.25rem;
+        left: 1.4rem;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        color: var(--ash);
+        opacity: 0.68;
+        pointer-events: none;
+      }
+
+      .hud-delta {
+        color: #54524f;
+      }
+
+      /* =====================================================================
+         Main Ergodic Container
+         ===================================================================== */
+      .void-page {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1080px;
+        margin-inline: auto;
+        padding: 7.5rem 2rem 5rem;
+      }
+
+      /* 1. Asymmetric Entry Threshold */
+      .threshold {
+        max-width: 36rem;
+        margin-left: clamp(0rem, 9vw, 7rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+      }
+
+      .survey-meta {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        color: var(--ash);
+      }
+
+      .threshold-title {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: #bbb7af;
+      }
+
+      /* Architectural rule that terminates awkwardly short */
+      .broken-rule {
+        width: 63%;
+        height: 1px;
+        background-color: var(--hairline);
+        margin-left: -1.75rem;
+      }
+
+      .fragment-lead {
+        color: var(--bone);
+        font-size: 1.08rem;
+      }
+
+      /* Inline superscript footnote buttons */
+      .fn-ref {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 0 0.14rem;
+        margin-left: 0.08rem;
+        vertical-align: super;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--ash);
+        cursor: pointer;
+        transition: color 180ms ease;
+      }
+
+      .fn-ref:hover,
+      .fn-ref[aria-expanded='true'] {
+        color: var(--bone);
+      }
+
+      .footnote-panel {
+        margin-left: 1.5rem;
+        padding: 0.9rem 1.15rem;
+        background-color: var(--soot);
+        border-left: 1px solid var(--hairline);
+        border-top: 1px solid var(--hairline-faint);
+      }
+
+      .footnote-panel--corrupted {
+        border-left-color: var(--rust);
+      }
+
+      .fn-mono {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        line-height: 1.65;
+        letter-spacing: 0.03em;
+        color: var(--ash);
+      }
+
+      .fn-muted {
+        color: #54524f;
+      }
+
+      /* Hidden near-black marginalia */
+      .hidden-ink {
+        margin-top: 0.7rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 0.9rem;
+        color: var(--ghost);
+        cursor: pointer;
+        transition: color 650ms ease;
+        user-select: text;
+      }
+
+      .hidden-ink:hover,
+      .hidden-ink:focus-visible,
+      .hidden-ink.revealed {
+        color: var(--ghost-revealed);
+      }
+
+      .hidden-ink--block {
+        margin-top: 2.5rem;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+      }
+
+      .hidden-ink--right {
+        margin-top: 3.5rem;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+      }
+
+      /* =====================================================================
+         2. Overwide Blueprint Chamber ("Larger on the Inside")
+         ===================================================================== */
+      .chamber-band {
+        position: relative;
+        margin-top: 7.5rem;
+        margin-left: clamp(0rem, 15vw, 11rem);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 3rem;
+      }
+
+      .chamber-frame {
+        position: relative;
+        width: min(440px, 100%);
+        padding: 1.25rem 1.4rem 1.5rem;
+        background-color: var(--soot);
+        border: 1px solid var(--hairline);
+        animation: hairline-dim 18s linear infinite;
+      }
+
+      .chamber-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.85rem;
+        margin-bottom: 1.15rem;
+        border-bottom: 1px solid var(--hairline-faint);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.07em;
+        color: var(--ash);
+      }
+
+      /* Physically extends past the outer 440px frame on desktop */
+      .chamber-interior {
+        --creep-x: 0px;
+        position: relative;
+        width: calc(100% + 4.5rem);
+        padding: 1.1rem 1.25rem;
+        background-color: var(--ash-surface);
+        border: 1px solid var(--hairline);
+        border-left-color: var(--hairline-faint);
+        transform: translateX(var(--creep-x));
+        transition: transform 900ms ease;
+      }
+
+      .blueprint {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.55;
+        color: #7d7b76;
+        overflow-x: auto;
+      }
+
+      .blueprint-live {
+        color: var(--bone);
+      }
+
+      .chamber-caption {
+        margin-top: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ash);
+      }
+
+      .chamber-caption code {
+        color: var(--bone);
+      }
+
+      /* Sideways rotated marginal note on desktop */
+      .marginal-vertical {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        max-height: 20rem;
+        padding-right: 0.85rem;
+        border-right: 1px solid var(--hairline-faint);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: var(--ash);
+      }
+
+      .marginal-code {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.07em;
+        color: #555350;
+      }
+
+      /* =====================================================================
+         3. Fragmented Asymmetric Columns
+         ===================================================================== */
+      .fragments-grid {
+        margin-top: 9.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr);
+        gap: 4.5rem;
+        align-items: start;
+      }
+
+      .fragment-col-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+        max-width: 34rem;
+        margin-left: clamp(0rem, 4vw, 3rem);
+      }
+
+      .prose-fragment {
+        color: var(--bone);
+      }
+
+      .prose-offset {
+        margin-top: 3.2rem;
+        margin-left: 2.25rem;
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--hairline-faint);
+        color: #939089;
+      }
+
+      .void-spacer {
+        height: 10rem;
+      }
+
+      .displaced-note {
+        padding: 1.25rem 1.35rem;
+        background-color: var(--soot);
+        border: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: border-color 450ms ease;
+      }
+
+      .note-label {
+        color: #5d5b58;
+      }
+
+      .displaced-body {
+        font-size: 0.92rem;
+        line-height: 1.68;
+        color: var(--ash);
+      }
+
+      .pulse-border {
+        animation: border-pulse 1.4s ease;
+      }
+
+      @keyframes border-pulse {
+        0% { border-color: var(--hairline); }
+        30% { border-color: var(--ash); }
+        100% { border-color: var(--hairline); }
+      }
+
+      /* =====================================================================
+         4. The Corridor Descent (Long Vertical Emptiness)
+         ===================================================================== */
+      .corridor {
+        position: relative;
+        margin-top: 10rem;
+        min-height: 225vh;
+        padding: 5rem 0 7rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14rem;
+      }
+
+      .corridor-rails {
+        --rail-inset: 0%;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(8% + var(--rail-inset));
+        right: calc(8% + var(--rail-inset));
+        border-left: 1px solid var(--hairline-faint);
+        border-right: 1px solid var(--hairline-faint);
+        pointer-events: none;
+        transition: left 240ms linear, right 240ms linear;
+      }
+
+      .depth-marker {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        color: #52504d;
+      }
+
+      .depth-tick {
+        display: inline-block;
+        width: 2.2rem;
+        height: 1px;
+        background-color: var(--hairline);
+      }
+
+      .depth-left {
+        align-self: flex-start;
+        margin-left: 10%;
+      }
+
+      .depth-right {
+        align-self: flex-end;
+        margin-right: 10%;
+      }
+
+      .depth-center {
+        align-self: center;
+        text-align: center;
+        padding-inline: 1rem;
+      }
+
+      .corridor-whisper {
+        position: relative;
+        z-index: 2;
+        max-width: 29rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+        text-align: center;
+        font-style: italic;
+        font-size: 1rem;
+        color: #84817a;
+      }
+
+      .corridor-ghost {
+        position: relative;
+        z-index: 2;
+        align-self: center;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-size: 0.72rem;
+        letter-spacing: 0.07em;
+      }
+
+      /* =====================================================================
+         5. Understated Exit Threshold
+         ===================================================================== */
+      .exit-threshold {
+        margin-top: 8rem;
+        padding-bottom: 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        text-align: center;
+      }
+
+      .exit-rule {
+        width: 5.5rem;
+        height: 1px;
+        background-color: var(--hairline);
+        margin-bottom: 0.6rem;
+      }
+
+      .exit-coords {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        color: #494745;
+      }
+
+      .exit-link {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: var(--ash);
+        text-decoration: none;
+        padding-bottom: 0.2rem;
+        border-bottom: 1px solid var(--hairline);
+        transition:
+          color 240ms ease,
+          border-color 240ms ease;
+      }
+
+      .exit-link:hover,
+      .exit-link:focus-visible {
+        color: var(--bone);
+        border-bottom-color: var(--ash);
+      }
+
+      /* =====================================================================
+         Responsive Adjustments (Preserve Off-Balance Feel Safely on Mobile)
+         ===================================================================== */
+      @media (max-width: 860px) {
+        .survey-hud {
+          position: static;
+          padding: 1.25rem 1.25rem 0;
+        }
+
+        .void-page {
+          padding: 2.5rem 1.25rem 4rem;
+        }
+
+        .threshold {
+          margin-left: 0;
+        }
+
+        .broken-rule {
+          margin-left: 0;
+          width: 72%;
+        }
+
+        .chamber-band {
+          margin-top: 5rem;
+          margin-left: 0;
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        /* Keep a subtle controlled bleed without causing horizontal page overflow */
+        .chamber-frame {
+          width: calc(100% - 1rem);
+        }
+
+        .chamber-interior {
+          width: calc(100% + 1.15rem);
+          padding: 0.95rem 0.9rem;
+        }
+
+        .blueprint {
+          font-size: 0.66rem;
+        }
+
+        .marginal-vertical {
+          writing-mode: horizontal-tb;
+          transform: none;
+          max-height: none;
+          margin-left: 1.5rem;
+          padding: 0 0 0 1rem;
+          border-right: none;
+          border-left: 1px solid var(--hairline);
+        }
+
+        .fragments-grid {
+          margin-top: 6rem;
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .fragment-col-left {
+          margin-left: 0;
+        }
+
+        .prose-offset {
+          margin-top: 1.75rem;
+          margin-left: 1rem;
+        }
+
+        .void-spacer {
+          display: none;
+        }
+
+        .displaced-note {
+          margin-left: 1.25rem;
+        }
+
+        .corridor {
+          margin-top: 6rem;
+          min-height: 170vh;
+          gap: 10rem;
+        }
+
+        .corridor-rails {
+          left: 4%;
+          right: 4%;
+        }
+
+        .depth-left {
+          margin-left: 6%;
+        }
+
+        .depth-right {
+          margin-right: 6%;
+        }
+      }
+
+      /* =====================================================================
+         Respect Reduced Motion Preferences
+         ===================================================================== */
+      @media (prefers-reduced-motion: reduce) {
+        .ambient-grain,
+        .ambient-vignette,
+        .chamber-frame,
+        .pulse-border {
+          animation: none !important;
+        }
+
+        .ambient-lamp {
+          display: none !important;
+        }
+
+        .chamber-interior,
+        .corridor-rails,
+        .hidden-ink,
+        .exit-link {
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>
