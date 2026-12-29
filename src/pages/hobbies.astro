@@ -1,0 +1,86 @@
+---
+/**
+ * Interests / Hobbies page (`/hobbies`).
+ *
+ * Intentionally isolated from the main Portfolio page:
+ * - Uses only `BaseLayout.astro` for the shared site navigation & footer.
+ * - Keeps its own data, layout, and scoped CSS here and in `src/components/hobbies/`.
+ * - You can rewrite or redesign this page freely without affecting `/`.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbyCard, { type HobbyItem } from '../components/hobbies/HobbyCard.astro';
+
+const hobbies: HobbyItem[] = [
+  {
+    category: 'Tinkering',
+    title: 'Low-Level Systems & Hardware',
+    description:
+      'Taking things apart to see how they actually work — from CPU caches and microcontrollers to custom mechanical keyboards and Linux setups.',
+    currentlyExploring: 'Writing small bare-metal utilities and experimenting with custom keymaps.',
+  },
+  {
+    category: 'Creative',
+    title: 'Photography & Visual Composition',
+    description:
+      'Capturing quiet architecture, moody evening light, and landscapes. Enjoying the balance between technical camera settings and framing.',
+    currentlyExploring: 'Low-light street photography and minimal color grading.',
+  },
+  {
+    category: 'Offline',
+    title: 'Reading & Strategy Games',
+    description:
+      'Speculative fiction, weird literature, and deep strategy or puzzle games that reward patience and systematic thinking.',
+    currentlyExploring: 'Non-linear novels and classic tabletop tactics.',
+  },
+];
+---
+
+<BaseLayout
+  title="Hobbies"
+  description="Interests, experiments, and things I enjoy outside of day-to-day software work."
+>
+  <section class="hobbies-intro" aria-labelledby="hobbies-heading">
+    <p class="hobbies-eyebrow">Beyond the IDE</p>
+    <h1 id="hobbies-heading" class="hobbies-title">Interests &amp; Hobbies</h1>
+    <p class="hobbies-lead">
+      A sandbox space for the things I enjoy exploring outside of engineering.
+      This page is intentionally decoupled from the main portfolio so its layout
+      can evolve over time.
+    </p>
+  </section>
+
+  <section class="hobbies-grid" aria-label="List of hobbies and interests">
+    {hobbies.map((hobby) => <HobbyCard hobby={hobby} />)}
+  </section>
+</BaseLayout>
+
+<style>
+  .hobbies-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+  }
+
+  .hobbies-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+  }
+
+  .hobbies-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+  }
+
+  .hobbies-lead {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+  }
+
+  .hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-5);
+  }
+</style>
