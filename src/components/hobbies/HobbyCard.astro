@@ -3,11 +3,14 @@
  * Isolated component used ONLY by `/hobbies`.
  * Safe to modify, restyle, or delete when redesigning the Hobbies page.
  */
+import type BookOpenIcon from '../../assets/hobbies/book-open.svg';
+
+export type HobbyIcon = typeof BookOpenIcon;
+
 export interface HobbyItem {
-  category: string;
   title: string;
   description: string;
-  currentlyExploring?: string;
+  icon: HobbyIcon;
 }
 
 interface Props {
@@ -15,20 +18,15 @@ interface Props {
 }
 
 const { hobby } = Astro.props;
+const Icon = hobby.icon;
 ---
 
 <article class="hobby-card">
-  <span class="hobby-category">{hobby.category}</span>
-  <h2 class="hobby-title">{hobby.title}</h2>
+  <h2 class="hobby-title">
+    <span>{hobby.title}</span>
+    <Icon class="hobby-icon" width={19} height={19} aria-hidden="true" />
+  </h2>
   <p class="hobby-description">{hobby.description}</p>
-
-  {
-    hobby.currentlyExploring && (
-      <p class="hobby-note">
-        <span class="note-label">Currently exploring:</span> {hobby.currentlyExploring}
-      </p>
-    )
-  }
 </article>
 
 <style>
@@ -39,7 +37,6 @@ const { hobby } = Astro.props;
     padding: var(--space-6);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-subtle);
-    border-left: 3px solid var(--color-slate);
     border-radius: var(--radius-md);
     transition:
       border-color var(--transition-fast),
@@ -48,38 +45,29 @@ const { hobby } = Astro.props;
 
   .hobby-card:hover {
     background-color: var(--color-surface-hover);
-    border-left-color: var(--color-accent);
-  }
-
-  .hobby-category {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-slate);
+    border-color: var(--color-indigo-border);
   }
 
   .hobby-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--text-lg);
     font-weight: 600;
+  }
+
+  .hobby-icon {
+    color: var(--color-pine-text);
+    flex-shrink: 0;
+    transition: color var(--transition-fast);
+  }
+
+  .hobby-card:hover .hobby-icon {
+    color: var(--color-indigo-text);
   }
 
   .hobby-description {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-    flex: 1;
-  }
-
-  .hobby-note {
-    margin-top: var(--space-2);
-    padding-top: var(--space-3);
-    border-top: 1px dashed var(--color-border-subtle);
-    font-size: var(--text-xs);
-    color: var(--color-slate);
-  }
-
-  .note-label {
-    font-family: var(--font-mono);
-    color: var(--color-accent);
   }
 </style>

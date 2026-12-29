@@ -300,8 +300,8 @@ const socialLinks = [
   }
 
   .icon-link:hover {
-    color: var(--color-text);
-    background-color: rgba(136, 152, 170, 0.14);
+    color: var(--color-pine-text);
+    background-color: var(--color-pine-bg);
   }
 
   /* ========================================================================
@@ -364,27 +364,31 @@ const socialLinks = [
       gap: var(--space-3);
       margin-inline: calc(var(--space-2) * -1);
       padding: 0.5rem var(--space-3);
+      border: 1px solid transparent;
       border-radius: var(--radius-sm);
       color: var(--color-text-muted);
       font-size: 0.95rem;
       font-weight: 500;
       transition:
         color var(--transition-fast),
-        background-color var(--transition-fast);
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
     }
 
     .sidebar-nav-link:hover {
       color: var(--color-text);
-      background-color: var(--color-surface);
+      background-color: var(--color-sidebar-hover);
+      border-color: var(--color-indigo-border);
     }
 
     .sidebar-nav-link.active {
       color: var(--color-text);
-      background-color: var(--color-accent-subtle);
+      background-color: var(--color-pine-bg);
+      border-color: var(--color-pine-border);
     }
 
     .sidebar-nav-link.active .nav-icon {
-      color: var(--color-accent);
+      color: var(--color-pine-text);
     }
 
     .nav-icon {
@@ -395,7 +399,11 @@ const socialLinks = [
     }
 
     .sidebar-nav-link:hover .nav-icon {
-      color: var(--color-accent);
+      color: var(--color-indigo-text);
+    }
+
+    .sidebar-nav-link.active:hover .nav-icon {
+      color: var(--color-pine-text);
     }
 
     .external-arrow {
@@ -454,9 +462,9 @@ const socialLinks = [
     gap: var(--space-3);
     height: var(--mobile-header-height);
     padding-inline: var(--space-5);
-    background-color: rgba(26, 37, 50, 0.94);
+    background-color: rgba(36, 33, 59, 0.95);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid var(--color-indigo-border);
   }
 
   .mobile-controls {
@@ -513,7 +521,7 @@ const socialLinks = [
     position: fixed;
     inset: var(--mobile-header-height) 0 0 0;
     z-index: 25;
-    background-color: rgba(26, 37, 50, 0.98);
+    background-color: rgba(36, 33, 59, 0.98);
     backdrop-filter: blur(8px);
     padding: var(--space-10) var(--space-6);
   }
@@ -539,10 +547,15 @@ const socialLinks = [
     font-weight: 500;
   }
 
-  .drawer-link:hover,
+  .drawer-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-sidebar-hover);
+  }
+
   .drawer-link.active {
     color: var(--color-text);
-    background-color: var(--color-accent-subtle);
+    background-color: var(--color-pine-bg);
+    border: 1px solid var(--color-pine-border);
   }
 
   .drawer-sub-link {

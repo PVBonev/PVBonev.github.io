@@ -5,17 +5,20 @@ import { SITE } from '../config/site';
 const skillGroups = [
   {
     label: 'Languages',
-    items: ['Java', 'C++', 'Go', 'SQL', 'Python', 'PHP', 'Haskell'],
+    tone: 'pine',
+    items: ['C++', 'Java', 'SQL', 'Haskell', 'PHP', 'HTML', 'CSS', 'Python', 'JavaScript', 'Go'],
   },
   {
-    label: 'Frameworks & Data',
-    items: ['Spring Boot', 'Spring Security', 'MongoDB', 'PostgreSQL', 'MySQL', 'Flask', 'React', 'Astro'],
+    label: 'Frameworks',
+    tone: 'indigo',
+    items: ['Spring Boot', 'Spring Security', 'PostgreSQL', 'MySQL', 'Flask', 'React', 'Astro'],
   },
   {
-    label: 'Tools & Platforms',
-    items: ['Git', 'Docker', 'AWS', 'Maven', 'Linux / Bash', 'IntelliJ IDEA', 'VS Code', 'DBeaver', 'Postman'],
+    label: 'Tools',
+    tone: 'slate',
+    items: ['Git', 'Docker', 'AWS', 'Linux / Bash', 'DBeaver', 'Postman', 'VS Code', 'IntelliJ IDEA'],
   },
-];
+] as const;
 ---
 
 <BaseLayout
@@ -52,20 +55,35 @@ const skillGroups = [
   <section class="about-section" aria-labelledby="experience-heading">
     <h2 id="experience-heading" class="section-heading">Work Experience</h2>
 
-    <article class="timeline-item">
-      <header class="timeline-header">
-        <div>
-          <h3 class="timeline-role">Junior Software Developer</h3>
-          <p class="timeline-org">Devalex Consulting Ltd.</p>
-        </div>
-        <span class="timeline-period">2025 – Present</span>
-      </header>
-      <ul class="timeline-points">
-        <li>Developed and deployed Java-based and Go-based software solutions and managed ongoing application maintenance.</li>
-        <li>Maintained high code quality standards through cross-functional collaboration, code reviews, and Agile methodologies.</li>
-        <li>Built an intelligent chatbot with Python utilizing modern Transformer architectures and LLMs.</li>
-      </ul>
-    </article>
+    <div class="timeline-list">
+      <article class="timeline-item">
+        <header class="timeline-header">
+          <div>
+            <h3 class="timeline-role">Junior Software Developer</h3>
+            <p class="timeline-org">Devalex Consulting Ltd.</p>
+          </div>
+          <span class="timeline-period timeline-period--active">October 2025 – Present</span>
+        </header>
+        <ul class="timeline-points">
+          <li>Developed and deployed Java-based and Go-based software solutions and managed ongoing application maintenance.</li>
+          <li>Maintained high code quality standards through cross-functional collaboration, code reviews, and Agile methodologies.</li>
+          <li>Built an intelligent chatbot with Python utilizing modern Transformer architectures and LLMs.</li>
+        </ul>
+      </article>
+
+      <article class="timeline-item">
+        <header class="timeline-header">
+          <div>
+            <h3 class="timeline-role">Warehouse Worker</h3>
+            <p class="timeline-org">IKEA</p>
+          </div>
+          <span class="timeline-period">July 2025 – Oct 2025</span>
+        </header>
+        <ul class="timeline-points">
+          <li>Handled store replenishment and restocking, keeping merchandise organized and shelves stocked across the sales floor.</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
   <section class="about-section" aria-labelledby="education-heading">
@@ -78,7 +96,7 @@ const skillGroups = [
       </article>
       <article class="edu-item">
         <h3 class="edu-degree">Maths and Programming</h3>
-        <p class="edu-school">Geo Milev Math &amp; Science HS</p>
+        <p class="edu-school">Geo Milev Math &amp; Science HS, Stara Zagora</p>
       </article>
     </div>
   </section>
@@ -92,7 +110,9 @@ const skillGroups = [
           <div class="skill-group">
             <h3 class="skill-group-label">{group.label}</h3>
             <ul class="skill-pills">
-              {group.items.map((item) => <li class="skill-pill">{item}</li>)}
+              {group.items.map((item) => (
+                <li class:list={['skill-pill', `skill-pill--${group.tone}`]}>{item}</li>
+              ))}
             </ul>
           </div>
         ))
@@ -178,14 +198,14 @@ const skillGroups = [
 
   .btn-primary {
     color: var(--color-text);
-    background-color: var(--color-accent-subtle);
-    border: 1px solid rgba(99, 179, 237, 0.4);
+    background-color: var(--color-indigo-bg);
+    border: 1px solid var(--color-indigo-border);
   }
 
   .btn-primary:hover {
     color: var(--color-text);
-    background-color: rgba(99, 179, 237, 0.24);
-    border-color: var(--color-accent);
+    background-color: var(--color-indigo-bg-hover);
+    border-color: var(--color-indigo-text);
   }
 
   .btn-secondary {
@@ -203,6 +223,12 @@ const skillGroups = [
     font-size: var(--text-xl);
     font-weight: 600;
     margin-bottom: var(--space-5);
+  }
+
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .timeline-item {
@@ -235,11 +261,17 @@ const skillGroups = [
   .timeline-period {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-highlight);
-    background-color: rgba(79, 209, 197, 0.12);
-    border: 1px solid rgba(79, 209, 197, 0.3);
+    color: var(--color-slate);
+    background-color: rgba(136, 152, 170, 0.12);
+    border: 1px solid var(--color-border-subtle);
     padding: 0.15rem 0.6rem;
     border-radius: var(--radius-pill);
+  }
+
+  .timeline-period--active {
+    color: var(--color-indigo-text);
+    background-color: var(--color-indigo-bg);
+    border-color: var(--color-indigo-border);
   }
 
   .timeline-points {
@@ -303,10 +335,26 @@ const skillGroups = [
   .skill-pill {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
     padding: 0.25rem 0.65rem;
     border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+  }
+
+  .skill-pill--pine {
+    color: var(--color-pine-text);
+    background-color: var(--color-pine-bg);
+    border-color: rgba(53, 105, 90, 0.7);
+  }
+
+  .skill-pill--indigo {
+    color: var(--color-indigo-text);
+    background-color: var(--color-indigo-bg);
+    border-color: var(--color-indigo-border);
+  }
+
+  .skill-pill--slate {
+    color: var(--color-accent-hover);
+    background-color: var(--color-accent-subtle);
   }
 
   .spoken-grid {

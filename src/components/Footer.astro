@@ -15,8 +15,6 @@ const currentYear = new Date().getFullYear();
       >&copy;</span>
       {currentYear} {SITE.displayName}
     </p>
-
-    <p class="built-with">Built with Astro</p>
   </div>
 </footer>
 
@@ -33,9 +31,8 @@ const currentYear = new Date().getFullYear();
     padding: var(--space-6) var(--space-5);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+    justify-content: center;
+    text-align: center;
   }
 
   @media (min-width: 960px) {
@@ -45,15 +42,9 @@ const currentYear = new Date().getFullYear();
     }
   }
 
-  .copyright,
-  .built-with {
+  .copyright {
     color: var(--color-slate);
     font-size: var(--text-sm);
-  }
-
-  .built-with {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
   }
 
   .egg-copyright-trigger {
