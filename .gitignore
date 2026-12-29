@@ -24,5 +24,7 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# Personal notes
+# Personal notes & unredacted local files (never commit!)
 To-do.txt
+To-Do.txt
+Petko Bonev_CV_.pdf

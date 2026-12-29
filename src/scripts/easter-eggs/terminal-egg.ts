@@ -164,9 +164,9 @@ function runCommand(rawCommand: string): { lines: string[]; action?: 'clear' | '
     case 'skills':
       return {
         lines: [
-          'Core:     C++, Java (Spring Boot / Security), PHP, Python (Flask)',
+          'Core:     Go, Java (Spring Boot / Security), C++, PHP, Python (Flask)',
           'Web:      React, Astro, TypeScript, HTML, Scoped CSS',
-          'Data/Ops: PostgreSQL, MySQL, Docker, Maven, Git, GitHub Actions',
+          'Data/Ops: MongoDB, PostgreSQL, MySQL, Docker, Maven, Git',
         ],
       };
     case 'neofetch':

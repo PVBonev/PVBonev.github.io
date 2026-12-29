@@ -14,10 +14,11 @@ export const SITE = {
     'Personal portfolio of Petko Bonev — software engineer building web applications, backend services, and C++/Java software.',
   /** Short hero role/subtitle */
   role: 'Software Engineer · C++, Java & Web',
-  /** Social & contact links rendered in the shared footer */
+  /** Social & contact links rendered across the site */
   links: {
     github: 'https://github.com/PVBonev',
     linkedin: 'https://www.linkedin.com/in/petko-bonev-801209252/',
     email: 'mailto:petkovbonev@gmail.com',
+    cv: '/cv.pdf',
   },
 } as const;

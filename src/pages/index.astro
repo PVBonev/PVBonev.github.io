@@ -35,6 +35,23 @@ const personalProjects = allProjects
       <a href="/easter-eggs/house" class="egg-house" data-egg="house">house</a>
       on the web — a place for my work, personal projects, and experiments.
     </p>
+    <div class="hero-actions">
+      <a
+        href={SITE.links.cv}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Preview CV <span aria-hidden="true">&nearr;</span>
+      </a>
+      <a
+        href={SITE.links.cv}
+        class="btn btn-secondary"
+        download="Petko-Bonev-CV.pdf"
+      >
+        Download PDF
+      </a>
+    </div>
   </section>
 
   {
@@ -42,7 +59,6 @@ const personalProjects = allProjects
       <section class="projects-section" aria-labelledby="work-heading">
         <div class="section-header">
           <h2 id="work-heading" class="section-title">Work Projects</h2>
-          <span class="project-count">{workProjects.length} total</span>
         </div>
 
         <div class="projects-grid">
@@ -57,7 +73,6 @@ const personalProjects = allProjects
   <section class="projects-section" aria-labelledby="projects-heading">
     <div class="section-header">
       <h2 id="projects-heading" class="section-title">Personal Projects</h2>
-      <span class="project-count">{personalProjects.length} total</span>
     </div>
 
     <div class="projects-grid">
@@ -93,6 +108,52 @@ const personalProjects = allProjects
     font-size: var(--text-lg);
   }
 
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .btn-primary {
+    color: var(--color-text);
+    background-color: var(--color-accent-subtle);
+    border: 1px solid rgba(99, 179, 237, 0.4);
+  }
+
+  .btn-primary:hover {
+    color: var(--color-text);
+    background-color: rgba(99, 179, 237, 0.24);
+    border-color: var(--color-accent);
+  }
+
+  .btn-secondary {
+    color: var(--color-text-muted);
+    background-color: transparent;
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .btn-secondary:hover {
+    color: var(--color-text);
+    background-color: rgba(136, 152, 170, 0.12);
+    border-color: var(--color-border);
+  }
+
   .projects-section {
     padding-top: var(--space-12);
   }
@@ -108,12 +169,6 @@ const personalProjects = allProjects
   .section-title {
     font-size: var(--text-xl);
     font-weight: 600;
-  }
-
-  .project-count {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-slate);
   }
 
   .projects-grid {
