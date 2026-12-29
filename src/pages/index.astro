@@ -1,18 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { SITE } from '../config/site';
 
-// Load all projects from `src/content/projects/*.md` and sort deterministically:
-// featured projects first, then newest date descending.
-const allProjects = await getCollection('projects');
-const projects = allProjects.sort((a, b) => {
+// Sort deterministically: featured entries first, then newest date descending.
+const sortProjects = (
+  a: CollectionEntry<'projects'>,
+  b: CollectionEntry<'projects'>,
+): number => {
   if (a.data.featured !== b.data.featured) {
     return a.data.featured ? -1 : 1;
   }
   return b.data.date.getTime() - a.data.date.getTime();
-});
+};
+
+const allProjects = await getCollection('projects');
+const workProjects = allProjects
+  .filter((p) => p.data.category === 'work')
+  .sort(sortProjects);
+const personalProjects = allProjects
+  .filter((p) => p.data.category === 'personal')
+  .sort(sortProjects);
 ---
 
 <BaseLayout title="Portfolio">
@@ -20,21 +29,39 @@ const projects = allProjects.sort((a, b) => {
     <p class="hero-eyebrow">{SITE.role}</p>
     <h1 id="hero-heading" class="hero-title">Hi, I'm {SITE.displayName}.</h1>
     <p class="hero-bio">
-      I build reliable, performance-minded software with a focus on C++ and Java
-      systems. Welcome to my small digital
+      I'm a software engineer with a strong foundation in C++ and Java, building
+      web applications, backend services, and practical tools. Welcome to my
+      small digital
       <a href="/easter-eggs/house" class="egg-house" data-egg="house">house</a>
-      on the web — a quiet place for projects, tools, and engineering notes.
+      on the web — a place for my work, personal projects, and experiments.
     </p>
   </section>
 
+  {
+    workProjects.length > 0 && (
+      <section class="projects-section" aria-labelledby="work-heading">
+        <div class="section-header">
+          <h2 id="work-heading" class="section-title">Work Projects</h2>
+          <span class="project-count">{workProjects.length} total</span>
+        </div>
+
+        <div class="projects-grid">
+          {workProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   <section class="projects-section" aria-labelledby="projects-heading">
     <div class="section-header">
-      <h2 id="projects-heading" class="section-title">Projects</h2>
-      <span class="project-count">{projects.length} total</span>
+      <h2 id="projects-heading" class="section-title">Personal Projects</h2>
+      <span class="project-count">{personalProjects.length} total</span>
     </div>
 
     <div class="projects-grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {personalProjects.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 </BaseLayout>

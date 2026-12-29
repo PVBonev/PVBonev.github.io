@@ -6,14 +6,33 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, techStack, date, repoUrl, liveUrl, featured } = project.data;
+const {
+  title,
+  summary,
+  techStack,
+  date,
+  dateLabel,
+  category,
+  repoUrl,
+  liveUrl,
+  featured,
+} = project.data;
 
-// Format date as "Nov 2025" in UTC to avoid off-by-one timezone shifts
-const formattedDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-}).format(date);
+// Format date as "Jun 2026" in UTC unless a custom label (e.g. "Current") is set
+const formattedDate =
+  dateLabel ??
+  new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+
+const badgeText =
+  category === 'work' && featured
+    ? 'Current'
+    : featured
+      ? 'Featured'
+      : null;
 ---
 
 <article class:list={['project-card', { featured }]}>
@@ -22,7 +41,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
       <time class="project-date" datetime={date.toISOString().slice(0, 10)}>
         {formattedDate}
       </time>
-      {featured && <span class="featured-badge">Featured</span>}
+      {badgeText && <span class="featured-badge">{badgeText}</span>}
     </div>
     <h3 class="project-title">{title}</h3>
   </header>
@@ -53,7 +72,8 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Live <span aria-hidden="true">&nearr;</span>
+            {category === 'work' ? 'Website' : 'Live'}{' '}
+            <span aria-hidden="true">&nearr;</span>
           </a>
         )}
       </div>

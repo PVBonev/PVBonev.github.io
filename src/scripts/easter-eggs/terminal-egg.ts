@@ -164,9 +164,9 @@ function runCommand(rawCommand: string): { lines: string[]; action?: 'clear' | '
     case 'skills':
       return {
         lines: [
-          'Primary:  C++ (modern C++17/20), Java',
-          'Web:      Astro, TypeScript, HTML, Scoped CSS',
-          'Tooling:  Git, CMake, Gradle, GitHub Actions',
+          'Core:     C++, Java (Spring Boot / Security), PHP, Python (Flask)',
+          'Web:      React, Astro, TypeScript, HTML, Scoped CSS',
+          'Data/Ops: PostgreSQL, MySQL, Docker, Maven, Git, GitHub Actions',
         ],
       };
     case 'neofetch':

@@ -59,7 +59,9 @@ techStack:
   - "C++20"
   - "CMake"
 date: 2026-01-15
-repoUrl: "https://github.com/PVBonev/my-new-project"
+dateLabel: "Current"           # optional (overrides formatted date on the card)
+category: "personal"           # "personal" (default) or "work"
+repoUrl: "https://github.com/PVBonev/my-new-project" # optional
 liveUrl: "https://example.com" # optional
 featured: false                # optional (defaults to false)
 ---
