@@ -2,9 +2,8 @@
 title: "DolceAlpha — Early Trade Signals"
 summary: "Currently contributing to Early Trade Signals (DolceAlpha), a commercial web platform delivering early trade signal insights and interactive user workflows."
 techStack:
-  - "Web Application"
-  - "Trade Signals"
-  - "Production"
+  - "Go 1.26+"
+  - "MongoDB 7+"
 date: 2026-12-01
 dateLabel: "Work"
 category: "work"
