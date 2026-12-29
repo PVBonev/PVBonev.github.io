@@ -12,40 +12,61 @@ import HobbyCard, { type HobbyItem } from '../components/hobbies/HobbyCard.astro
 
 const hobbies: HobbyItem[] = [
   {
-    category: 'Tinkering',
-    title: 'Low-Level Systems & Hardware',
+    category: 'Reading',
+    title: 'Books',
     description:
-      'Taking things apart to see how they actually work — from CPU caches and microcontrollers to custom mechanical keyboards and Linux setups.',
-    currentlyExploring: 'Writing small bare-metal utilities and experimenting with custom keymaps.',
+      'Exploring fiction, non-fiction, and thought-provoking novels that linger long after the last page.',
+    currentlyExploring: 'Building a personal reading shelf to share favorites here.',
   },
   {
-    category: 'Creative',
-    title: 'Photography & Visual Composition',
+    category: 'Listening',
+    title: 'Music',
     description:
-      'Capturing quiet architecture, moody evening light, and landscapes. Enjoying the balance between technical camera settings and framing.',
-    currentlyExploring: 'Low-light street photography and minimal color grading.',
+      'Always discovering new albums, soundtracks, and genres — whether focusing on a tough problem or winding down.',
+    currentlyExploring: 'Curating favorite tracks and deep-focus playlists.',
   },
   {
-    category: 'Offline',
-    title: 'Reading & Strategy Games',
+    category: 'Endurance',
+    title: 'Running',
     description:
-      'Speculative fiction, weird literature, and deep strategy or puzzle games that reward patience and systematic thinking.',
-    currentlyExploring: 'Non-linear novels and classic tabletop tactics.',
+      'Getting outside to clear my head, stay consistent, and push distance and pace over time.',
+    currentlyExploring: 'Steady weekly mileage and pacing goals.',
+  },
+  {
+    category: 'Cycling',
+    title: 'Biking',
+    description:
+      'Covering longer routes on two wheels and exploring new roads, parks, and trails around the area.',
+    currentlyExploring: 'Longer weekend rides and scenic routes.',
+  },
+  {
+    category: 'Outdoors',
+    title: 'Hiking',
+    description:
+      'Stepping away from screens for mountain trails, steep climbs, and quiet views above the treeline.',
+    currentlyExploring: 'Mapping out new mountain routes for upcoming seasons.',
+  },
+  {
+    category: 'Gaming',
+    title: 'Video Games',
+    description:
+      'Enjoying immersive worlds, tight mechanics, and memorable stories — from strategy and RPGs to indie gems.',
+    currentlyExploring: 'Working through a backlog of standout single-player titles.',
   },
 ];
 ---
 
 <BaseLayout
   title="Hobbies"
-  description="Interests, experiments, and things I enjoy outside of day-to-day software work."
+  description="Interests and hobbies outside of software engineering: books, music, running, biking, hiking, and video games."
 >
   <section class="hobbies-intro" aria-labelledby="hobbies-heading">
     <p class="hobbies-eyebrow">Beyond the IDE</p>
     <h1 id="hobbies-heading" class="hobbies-title">Interests &amp; Hobbies</h1>
     <p class="hobbies-lead">
-      A sandbox space for the things I enjoy exploring outside of engineering.
-      This page is intentionally decoupled from the main portfolio so its layout
-      can evolve over time.
+      A snapshot of what keeps me energized outside of software work. This page
+      is decoupled from the main portfolio so it can grow with reading lists,
+      favorite trails, and recommendations over time.
     </p>
   </section>
 
