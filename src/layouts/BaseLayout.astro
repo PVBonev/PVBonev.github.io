@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
+import ConsoleWidget from '../components/ConsoleWidget.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 import '../styles/global.css';
@@ -13,6 +14,8 @@ interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'profile' | 'article';
   noindex?: boolean;
+  /** Renders the sticky right-side interactive console (used on Home only) */
+  showConsole?: boolean;
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   ogImageAlt = `${SITE.displayName} — ${SITE.role} portfolio preview`,
   ogType = 'website',
   noindex = false,
+  showConsole = false,
 } = Astro.props;
 
 const pageTitle = title
@@ -67,7 +71,7 @@ const absoluteOgImage = new URL(ogImage, siteBase).href;
     <slot name="head" />
   </head>
   <body>
-    <div class="site-shell">
+    <div class:list={['site-shell', { 'has-console': showConsole }]}>
       <Sidebar />
 
       <div class="main-column">
@@ -76,6 +80,8 @@ const absoluteOgImage = new URL(ogImage, siteBase).href;
         </main>
         <Footer />
       </div>
+
+      {showConsole && <ConsoleWidget />}
     </div>
 
     <!-- Initialize modular Easter Egg registry across all pages -->
@@ -119,6 +125,15 @@ const absoluteOgImage = new URL(ogImage, siteBase).href;
     .main-content {
       margin-inline: 0;
       padding: var(--space-10) var(--space-10) var(--space-16);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-shell.has-console {
+      grid-template-columns:
+        var(--sidebar-width)
+        minmax(0, 1fr)
+        var(--console-rail-width);
     }
   }
 </style>
