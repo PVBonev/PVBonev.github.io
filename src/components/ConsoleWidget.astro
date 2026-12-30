@@ -1,0 +1,676 @@
+---
+import { SITE } from '../config/site';
+---
+
+<div
+  class="console-root"
+  data-console-root
+  data-expanded="false"
+  data-minimized="false"
+>
+  <!-- Desktop sticky right-rail mini-console (visible at >= 1280px) -->
+  <aside class="console-rail" aria-label="Interactive portfolio console">
+    <div class="mini-console">
+      <div class="window-bar">
+        <button
+          type="button"
+          class="window-title-btn"
+          data-console-open
+          aria-label="Expand interactive console"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>&gt;_ console</span>
+        </button>
+
+        <button
+          type="button"
+          class="mini-close-btn"
+          data-console-minimize
+          aria-label="Minimize console to compact bar"
+          title="Minimize"
+        >
+          &times;
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mini-screen"
+        data-console-open
+        aria-label="Expand interactive console"
+      >
+        <span class="mini-line mini-line--muted">// {SITE.handle}</span>
+        <span class="mini-line">
+          <span class="mini-prompt">&gt;_</span> help
+        </span>
+        <span class="mini-line mini-line--muted" data-console-mini-status>
+          click to expand
+        </span>
+        <span class="mini-line">
+          <span class="mini-prompt">&gt;_</span>
+          <span class="cursor-block" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Smallest sticky option (shown when user clicks × on the mini-console) -->
+    <button
+      type="button"
+      class="minimized-chip"
+      data-console-open
+      aria-label="Open interactive console"
+      title="Open console"
+    >
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="launcher-prompt" aria-hidden="true">&gt;_</span>
+      <span class="launcher-label">console</span>
+    </button>
+  </aside>
+
+  <!-- Compact floating launcher for viewports below 1280px -->
+  <button
+    type="button"
+    class="floating-launcher"
+    data-console-open
+    aria-label="Open interactive console"
+    title="Open console"
+  >
+    <span class="launcher-prompt" aria-hidden="true">&gt;_</span>
+    <span class="launcher-label">console</span>
+  </button>
+
+  <!-- Expanded right-docked console -->
+  <div
+    class="console-panel"
+    data-console-panel
+    role="dialog"
+    aria-label="Interactive portfolio console"
+    hidden
+  >
+    <div class="window-bar window-bar--expanded">
+      <span class="window-title">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>&gt;_ console</span>
+      </span>
+
+      <button
+        type="button"
+        class="window-btn"
+        data-console-close
+        aria-label="Collapse console"
+        title="Close (Esc)"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="console-output" data-console-output></div>
+
+    <!-- Live stage for interactive animations (matrix, coffee) & games (snake) -->
+    <div class="console-stage-wrap" data-console-stage-wrap hidden>
+      <pre class="console-stage" data-console-stage></pre>
+
+      <!-- Touch controls (shown only when a directional game like snake runs) -->
+      <div class="console-dpad" data-console-dpad hidden>
+        <button type="button" class="dpad-btn" data-dpad-dir="up" aria-label="Move up">&uarr;</button>
+        <div class="dpad-row">
+          <button type="button" class="dpad-btn" data-dpad-dir="left" aria-label="Move left">&larr;</button>
+          <button type="button" class="dpad-btn" data-dpad-dir="down" aria-label="Move down">&darr;</button>
+          <button type="button" class="dpad-btn" data-dpad-dir="right" aria-label="Move right">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="stage-bar">
+        <span class="stage-status" data-console-stage-status></span>
+        <button type="button" class="stage-quit-btn" data-console-stage-quit>
+          quit
+        </button>
+      </div>
+    </div>
+
+    <form class="console-form" data-console-form>
+      <label class="console-prompt" for="portfolio-console-input">&gt;_</label>
+      <input
+        id="portfolio-console-input"
+        type="text"
+        class="console-input"
+        data-console-input
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="type 'help'..."
+      />
+    </form>
+  </div>
+</div>
+
+<script>
+  import { initConsoleWidget } from '../scripts/console/controller';
+  initConsoleWidget();
+</script>
+
+<style>
+  /* ========================================================================
+     Shared Window Chrome (Portfolio Palette Frame) + Black/Green Screen
+     ======================================================================== */
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.45rem 0.65rem 0.45rem 0.75rem;
+    background-color: var(--color-sidebar-bg);
+    border-bottom: 1px solid var(--color-indigo-border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-indigo-text);
+  }
+
+  .window-bar--expanded {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .window-title,
+  .window-title-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .window-title-btn {
+    flex: 1;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-term-text);
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.55);
+    flex-shrink: 0;
+  }
+
+  /* ========================================================================
+     Desktop Sticky Right-Rail Mini-Console (>= 1280px)
+     ======================================================================== */
+  .console-rail {
+    display: none;
+  }
+
+  @media (min-width: 1280px) {
+    .console-rail {
+      display: block;
+      height: 100%;
+      padding: var(--space-10) var(--space-5) var(--space-10) 0;
+    }
+
+    .mini-console {
+      position: sticky;
+      top: var(--space-10);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-term-bg);
+      border: 1px solid var(--color-indigo-border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+      transition:
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .mini-console:hover {
+      border-color: var(--color-pine-border);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+    }
+
+    .mini-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--color-slate);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .mini-close-btn:hover {
+      color: var(--color-text);
+      background-color: var(--color-pine-bg);
+      border-color: var(--color-pine-border);
+    }
+
+    .mini-screen {
+      width: 100%;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.85rem 0.9rem 1rem;
+      min-height: 132px;
+      background-color: var(--color-term-bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--color-term-text);
+    }
+
+    .mini-line {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-line--muted {
+      color: var(--color-term-muted);
+    }
+
+    .mini-prompt {
+      color: var(--color-term-bright);
+    }
+
+    .cursor-block {
+      display: inline-block;
+      width: 0.52em;
+      height: 1em;
+      background-color: var(--color-term-text);
+      animation: term-blink 1.1s steps(2, start) infinite;
+    }
+
+    /* Compact sticky chip when minimized via the mini-console × button */
+    .minimized-chip {
+      display: none;
+      position: sticky;
+      top: var(--space-10);
+      margin-left: auto;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.8rem;
+      background-color: var(--color-term-bg);
+      border: 1px solid var(--color-indigo-border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--color-term-text);
+      cursor: pointer;
+      transition:
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .minimized-chip:hover {
+      border-color: var(--color-pine-border);
+      transform: translateY(-1px);
+    }
+
+    .console-root[data-minimized='true'] .mini-console {
+      display: none;
+    }
+
+    .console-root[data-minimized='true'] .minimized-chip {
+      display: inline-flex;
+    }
+  }
+
+  /* Hide collapsed triggers while the expanded right-side panel is open */
+  .console-root[data-expanded='true'] .mini-console,
+  .console-root[data-expanded='true'] .minimized-chip,
+  .console-root[data-expanded='true'] .floating-launcher {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     Floating Compact Launcher (< 1280px)
+     ======================================================================== */
+  .floating-launcher {
+    position: fixed;
+    right: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.8rem;
+    background-color: var(--color-term-bg);
+    border: 1px solid var(--color-indigo-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-term-text);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      transform var(--transition-fast),
+      opacity var(--transition-fast);
+  }
+
+  .floating-launcher:hover {
+    border-color: var(--color-pine-border);
+    transform: translateY(-1px);
+  }
+
+  .launcher-prompt {
+    color: var(--color-term-bright);
+    font-weight: 600;
+  }
+
+  @media (min-width: 1280px) {
+    .floating-launcher {
+      display: none;
+    }
+  }
+
+  /* ========================================================================
+     Expanded Right-Docked Console Window
+     ======================================================================== */
+  .console-panel {
+    position: fixed;
+    top: var(--space-10);
+    right: 1.25rem;
+    z-index: 1000;
+    width: min(490px, calc(100vw - 2rem));
+    height: min(550px, calc(100dvh - 4rem));
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-term-bg);
+    border: 1.5px solid var(--color-indigo-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--color-term-text);
+    transition: border-color var(--transition-fast);
+  }
+
+  .console-panel[hidden] {
+    display: none;
+  }
+
+  .console-panel:focus-within {
+    border-color: var(--color-pine-border);
+  }
+
+  @media (max-width: 959px) {
+    .console-panel {
+      top: auto;
+      bottom: 1rem;
+      right: 1rem;
+      height: min(480px, calc(100dvh - 5.5rem));
+    }
+  }
+
+  .window-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--color-slate);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .window-btn:hover {
+    color: var(--color-text);
+    background-color: var(--color-pine-bg);
+    border-color: var(--color-pine-border);
+  }
+
+  .console-output {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    background-color: var(--color-term-bg);
+    scrollbar-width: thin;
+  }
+
+  .console-output[hidden] {
+    display: none;
+  }
+
+  .console-output :global(.term-line) {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.45;
+    color: var(--color-term-text);
+  }
+
+  .console-output :global(.term-line--bright) {
+    color: var(--color-term-bright);
+  }
+
+  .console-output :global(.term-line--muted) {
+    color: var(--color-term-muted);
+  }
+
+  .console-output :global(.term-link) {
+    color: var(--color-term-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-term-muted);
+    text-underline-offset: 3px;
+  }
+
+  .console-output :global(.term-link:hover) {
+    color: var(--color-term-bright);
+    text-decoration-color: var(--color-term-bright);
+  }
+
+  /* ========================================================================
+     Interactive Stage (Snake, Matrix, Coffee)
+     ======================================================================== */
+  .console-stage-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background-color: var(--color-term-bg);
+  }
+
+  .console-stage-wrap[hidden] {
+    display: none;
+  }
+
+  .console-stage {
+    flex: 1;
+    margin: 0;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: var(--color-term-text);
+    user-select: none;
+  }
+
+  /* Full-bleed edge-to-edge sizing for matrix digital rain */
+  .console-stage[data-app='matrix'] {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+
+  /* Clean centered scale for steaming coffee mug */
+  .console-stage[data-app='coffee'] {
+    font-size: 1.05rem;
+    line-height: 1.22;
+  }
+
+  .console-dpad {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0 0.75rem;
+  }
+
+  .console-dpad[hidden] {
+    display: none !important;
+  }
+
+  @media (pointer: coarse), (max-width: 720px) {
+    .console-dpad {
+      display: flex;
+    }
+  }
+
+  .dpad-row {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .dpad-btn {
+    width: 38px;
+    height: 34px;
+    background-color: var(--color-term-input-bg);
+    border: 1px solid var(--color-pine-border);
+    border-radius: 5px;
+    color: var(--color-term-bright);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .dpad-btn:active {
+    background-color: var(--color-pine-bg);
+  }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    background-color: var(--color-term-input-bg);
+    border-top: 1px solid rgba(53, 105, 90, 0.45);
+    font-size: 0.72rem;
+    color: var(--color-term-muted);
+  }
+
+  .stage-status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stage-quit-btn {
+    padding: 0.2rem 0.55rem;
+    background: none;
+    border: 1px solid var(--color-pine-border);
+    border-radius: 4px;
+    color: var(--color-term-bright);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .stage-quit-btn:hover {
+    background-color: var(--color-pine-bg);
+  }
+
+  /* ========================================================================
+     Shell Prompt Input
+     ======================================================================== */
+  .console-form {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.05rem;
+    background-color: var(--color-term-input-bg);
+    border-top: 1px solid rgba(53, 105, 90, 0.45);
+  }
+
+  .console-form[hidden] {
+    display: none;
+  }
+
+  .console-prompt {
+    color: var(--color-term-bright);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .console-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--color-term-text);
+    caret-color: var(--color-term-bright);
+    font: inherit;
+    outline: none;
+  }
+
+  .console-input::placeholder {
+    color: var(--color-term-muted);
+    opacity: 0.85;
+  }
+
+  @keyframes term-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-block {
+      animation: none;
+    }
+
+    .mini-console,
+    .minimized-chip,
+    .floating-launcher,
+    .console-panel {
+      transition: none;
+    }
+  }
+</style>

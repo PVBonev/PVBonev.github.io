@@ -26,7 +26,7 @@ export function initEasterEggs(): void {
 
   // Subtle hint for fellow developers who open browser DevTools
   console.log(
-    '%c// Curious? Try the Konami code, click © five times, or look closely for a blue word.',
-    'color: #63b3ed; font-family: monospace;',
+    '%c// Curious? Try the console, enter the Konami code, or look closely for a blue word.',
+    'color: #4ade80; font-family: monospace;',
   );
 }
