@@ -22,9 +22,38 @@ const workProjects = allProjects
 const personalProjects = allProjects
   .filter((p) => p.data.category === 'personal')
   .sort(sortProjects);
+
+const homeDescription =
+  'Portfolio of Petko Bonev, a software engineer in Sofia, Bulgaria building backend services and web apps with Go, Java, C++, Spring Boot, and Astro.';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.displayName,
+  jobTitle: 'Software Engineer',
+  description: homeDescription,
+  url: 'https://pvbonev.github.io/',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Sofia',
+    addressCountry: 'BG',
+  },
+  sameAs: [SITE.links.github, SITE.links.linkedin],
+};
 ---
 
-<BaseLayout title="Home">
+<BaseLayout
+  title="Petko Bonev · Software Engineer"
+  fullTitle
+  description={homeDescription}
+  ogType="profile"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(personSchema)}
+  />
   <section class="hero" aria-labelledby="hero-heading">
     <p class="hero-eyebrow">{SITE.role}</p>
     <h1 id="hero-heading" class="hero-title">Hi, I'm {SITE.displayName}.</h1>
